@@ -1,0 +1,534 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Cost of Private Randomization: Sharp Regret Bounds for Mean-Variance Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\DeclareTextCommandDefault{\textdagger}{\ensuremath{\dagger}}
+\DeclareTextCommandDefault{\textdaggerdbl}{\ensuremath{\ddagger}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\AtBeginEnvironment{tabular}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\hyphenation{eval-u-a-tion eval-u-a-tions}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,\mathrm d}
+\title{The Cost of Private Randomization\\[6pt] \large Sharp Regret Bounds for Mean--Variance Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When players penalize the variance of their realized payoffs, mixing between equally attractive actions can itself be costly. We ask how close independent play can come to equilibrium in that case. We consider all finite games with payoffs in $[0,1]$ in which every player evaluates a payoff lottery $X$ by $\E X-\lambda\V X$. For every $0\le\lambda\le1$, the largest possible value, over all such games, of the smallest maximal unilateral gain over all profiles is exactly $\lambda^3/64$. For each $\lambda$ a two-by-two game attains this value, at a unique profile. A fixed finite game can attain it for only finitely many positive values of $\lambda$, but a single fixed game attains the coefficient $1/64$ in the limit as $\lambda$ tends to zero. The upper bound follows from an identity at profiles that mix only over actions with the highest score. The lower bound holds after any change of both players' mixtures. For smooth penalties of Jensen type we derive the sharp cubic coefficient as $\lambda$ tends to zero. For a penalty equal to $\lambda/2$ times the Gini mean difference, the worst case is linear in $\lambda$, with coefficient $1/16$ in the limit. The two rates differ although both penalties respect first-order stochastic dominance for small $\lambda$ and have the same maximal distance from expectation.
+\end{abstract}
+
+\noindent\textbf{Keywords:} approximate Nash equilibrium; non-expected utility; private randomization; mean--variance preferences; Gini mean difference.
+
+\noindent\textbf{JEL codes:} C72, D81.
+
+\section{Introduction}
+A decision maker can receive $3/8$ for certain or take an even chance of receiving zero or one. Under the evaluation $\E X-\tfrac12\V X$, each option is worth $3/8$. A fair coin toss between them produces a lottery worth $191/512$. The decision maker would gain $1/512$ by discarding the coin. In a game, the incentives of the other players may make such a coin toss necessary. Can the players adjust their play so that everyone has less to gain?
+
+We ask for the smallest maximal incentive to deviate after \emph{all} players have been allowed to adjust. This is a quantitative version of the existence problem. In a finite game with continuous evaluations, a minimum of zero is equivalent to an exact equilibrium. A positive minimum measures how much tolerance must be allowed before some independent profile becomes an approximate equilibrium.
+
+Let $R(G,x;V)$ be the largest gain available to any player by replacing her own mixture at the profile $x$. For the mean--variance evaluation $V_\lambda$ we prove
+\begin{equation}\label{eq:main}
+ \max_{G\in\G}\ \min_{x} R(G,x;V_\lambda)
+ =\frac{\lambda^3}{64},\qquad 0\le\lambda\le1,
+\end{equation}
+where $\G$ contains all games with finitely many players and actions and payoffs in $[0,1]$. The example above describes one player's options at the minimizing profile of the extremal game for $\lambda=1/2$.
+
+The cubic exponent has a simple source. Suppose a player randomizes among actions with equal mean--variance scores. Differences in conditional means then equal $\lambda$ times differences in conditional variances. The extra variance caused by private mixing is the variance of these conditional means, and it therefore carries a factor $\lambda^2$. The risk penalty supplies a third factor $\lambda$. A fixed-point argument makes these ties hold for all players at once. To show sharpness one must also prevent the players from moving away from the ties together. The extremal game does this by coupling two risky choices so that a change in either player's probability creates a first-order incentive for the other.
+
+The distinction between a fixed game and a worst case matters. Equality in the variance bound forces a particular sure payoff that moves with $\lambda$, and a fixed finite payoff table cannot contain all those values. Nevertheless, a single game attains the cubic coefficient in the limit. In that same game, replacing the variance penalty by half the Gini mean difference changes the order of the regret from cubic to linear. For both penalties the largest possible reduction from expectation is $\lambda/4$.
+
+\paragraph{Results.} (i) For every $0\le\lambda\le1$, the worst-case minimum regret under $V_\lambda$ is exactly $\lambda^3/64$ (Theorem~\ref{th:main}); the upper bound holds for every $\lambda\ge0$. (ii) Any game that attains the bound has a rigid structure, so a fixed finite game attains it for only finitely many positive $\lambda$ (Proposition~\ref{prop:rigid}). (iii) For smooth Jensen penalties the worst case is cubic as $\lambda\to0$, with an explicit coefficient that one fixed game attains in the limit (Theorem~\ref{th:smooth}). (iv) For half the Gini mean difference the worst case is linear, with coefficient $1/16$ as $\lambda\to0$ (Theorem~\ref{th:gini}). (v) Over all evaluations within uniform distance $\varepsilon$ of expectation that respect dominance, the worst case is $\varepsilon$ or $2\varepsilon$ for small $\varepsilon$, depending on whether the evaluation may exceed expectation (Proposition~\ref{prop:general}).
+
+\section{Relation to earlier work}\label{sec:lit}
+The equilibrium existence theorem of Nash (1950) uses the structure of expected payoffs under independent mixing. Without the independence axiom a Nash equilibrium need not exist (Crawford, 1990, Section 4). Crawford (1990) therefore defines an equilibrium in beliefs, in which each player's mixture is a probability distribution over her best replies. His Theorem~1 identifies these profiles with the Nash equilibria of the game in which each player's preferences are replaced by the quasiconcave preferences whose upper contour sets are the convex hulls of the original ones, and his Theorem~2 gives existence in finite two-player games. For evaluations convex in lottery probabilities, every distribution over best replies reduces to a mixture over the highest-scoring pure actions. In two-player games the auxiliary profiles of Section~\ref{sec:model} are therefore exactly the equilibria in beliefs. Dekel, Safra and Segal (1991, Theorem~1) obtain the same profiles as Nash equilibria when each player evaluates her own randomization as a first-stage compound lottery that satisfies compound independence (in two-player games, for evaluations that strictly respect first-order dominance), and Beauch\^ene (2016) gives conditions for the existence of pure equilibria in beliefs, among other solution concepts, in games with ambiguous payoffs. Liang, Mohammadi and Zhang (2026) study fictitious play toward such profiles under nonlinear evaluations. Here, by contrast, the player evaluates the reduced lottery that her own randomization actually produces.
+
+The closest construction is in Brautbar, Kearns and Syed (2010, Theorem 4, equations (6)--(7)). They linearize each player's objective in her own action probabilities, take a Nash equilibrium of the linearized game, and show that this product profile is a risk-sensitive correlated equilibrium whenever objectives are convex in own probabilities. They also show that a two-player game with independently drawn continuous payoffs has, with probability one, no mean--variance equilibrium in which some player mixes (Brautbar, Kearns and Syed, 2010, Theorem~1), and their conclusion leaves open whether an approximate risk-sensitive Nash equilibrium always exists. We use the same auxiliary fixed point and ask how much a player loses when she privately implements the resulting mixture. Equation~(\ref{eq:main}) answers this question in worst-case terms for the normalized mean--variance family, and the profile may be chosen again under the original objective.
+
+Costs of the form expectation plus variance are studied by Mavronicolas and Monien (2015, 2016). For $C=1-X$, the cost $\E C+\lambda\V C$ equals $1-V_\lambda(X)$, so unilateral gains are unchanged after reversing the direction of optimization. They show that at an exact equilibrium all actions in the support of a player's mixture have the same conditional expected cost, and that deciding whether an exact equilibrium exists is strongly NP-hard (Mavronicolas and Monien, 2016); deciding existence is NP-complete for several other non-expected valuations (Fiat and Papadimitriou, 2010). Dulleck and L\"offler (2021) characterize the mixed equilibria of two-player games under the evaluation $\mu-\tfrac r2\sigma^2$; in two-by-two games a mixed equilibrium exists only in special cases. Our quantitative question concerns the cost of \emph{unequal} conditional means when the pure scores are tied.
+
+There are several ways to model risk when actions are randomized. In stochastic congestion games, Yekkehkhany and Nagi (2020, Section 4.3) define mean--variance best responses as mixtures over the pure choices that are optimal for the mean--variance criterion and prove that the resulting equilibrium exists. In a portfolio formulation such as that of Slumbers et al.\ (2023), a player evaluates the variance, across opponents' moves, of her own probability-weighted payoff; this evaluation is concave in her own probabilities, and an equilibrium exists. Here each player draws one action and evaluates the distribution of the realized payoff. Replacing the private draw by its average before computing the variance would remove a component of risk; this modeling choice is central to the bound.
+
+\section{Model and auxiliary profiles}\label{sec:model}
+A game $G\in\G$ has a finite set of players $N$, nonempty finite action sets $A_i$, and deterministic payoffs $u_i:\prod_j A_j\to[0,1]$. Write $\Delta_i$ for the probability simplex on $A_i$ and $\Delta=\prod_i\Delta_i$. At $x\in\Delta$ the players draw their actions independently. Let $P_i(x)$ denote the law of $u_i$ under the resulting product measure. All randomization is reduced to this law before evaluation.
+
+A common evaluation $V$ assigns a real number to each finite payoff lottery and is continuous in the probabilities on every fixed finite support. Write $V(X)$ for its value on the law of $X$. We use
+\begin{align}
+ R_i(G,x;V)&=\max_{y_i\in\Delta_i} V(P_i(y_i,x_{-i}))-V(P_i(x)),\notag\\
+ R(G,x;V)&=\max_i R_i(G,x;V),\qquad
+ r(G,V)=\min_{x\in\Delta} R(G,x;V),\label{eq:regret}\\
+ \R(V)&=\sup_{G\in\G}r(G,V).\notag
+\end{align}
+The inner maximum and the minimum exist by compactness and continuity. A profile is a $\delta$-equilibrium if $R\le\delta$. Deviations include all independent mixtures and are chosen before any own action is drawn. A player cannot condition on a private recommendation from a mediator.
+
+We compare cardinal gains on a fixed scale. For all evaluations below, $V(c)=c$ for every certain payoff $c$. Strictly increasing transformations of an evaluation preserve best replies but can change regret; the constants in this paper refer to the stated evaluations. An evaluation is \emph{convex in lottery probabilities} if $V(\alpha P+(1-\alpha)Q)\le\alpha V(P)+(1-\alpha)V(Q)$ for all finite lotteries $P,Q$ and $0\le\alpha\le1$. It \emph{strictly respects first-order stochastic dominance} if $V(P)>V(Q)$ whenever $P(X>z)\ge Q(X>z)$ for every $z$ and $P\neq Q$.
+
+\subsection{The cost of action choice and the cost of mixing}
+Fix a player and the opponents' strategies. For each pure action $a$, let $P_a$ be its conditional payoff law, defined by choosing $a$ even if the current profile gives it probability zero. Put $s_a=V(P_a)$ and $s_*=\max_a s_a$; all of these depend on the player and on $x_{-i}$, which we suppress. For an own mixture $p$ write
+\[
+ J_V(p)=\sum_a p_as_a-V\Big(\sum_a p_a P_a\Big).
+\]
+Call a profile \emph{auxiliary} if each player assigns positive probability only to actions with score $s_*$. The word refers throughout to this support condition.
+
+\begin{lemma}\label{lem:aux}
+Every game has an auxiliary profile. If $V$ is convex in lottery probabilities, then at any profile the player's regret is
+\begin{equation}\label{eq:split}
+ R_i=\sum_a p_a(s_*-s_a)+J_V(p).
+\end{equation}
+Both terms are nonnegative. At an auxiliary profile only the second remains.
+\end{lemma}
+\begin{proof}
+For each player, the set of mixtures over highest-scoring actions is nonempty, compact and convex. The graph of this correspondence on $\Delta$ is closed, because the scores are continuous and a strictly suboptimal action stays suboptimal in a neighborhood. Kakutani's (1941) theorem applied to the product of these correspondences gives an auxiliary profile.
+
+For the second assertion, convexity gives $V(\sum_a y_a P_a)\le\sum_a y_a s_a\le s_*$ for every own mixture $y$, so no mixture does better than $s_*$, and a maximizing pure action attains $s_*$. Hence $R_i=s_*-V(\sum_a p_aP_a)$, which is~(\ref{eq:split}). The first term is nonnegative by definition of $s_*$ and the second by convexity.
+\end{proof}
+The existence result in Lemma~\ref{lem:aux} is known: it is the fixed point in the proof of Theorem~4 of Brautbar, Kearns and Syed (2010), and for two players it is the existence of an equilibrium in beliefs (Crawford, 1990, Theorem~2); the support condition is the Strong Equilibrium property of Mavronicolas and Monien (2016). Here convexity is with respect to probabilities. It is consistent with a preference for a sure payoff over a risky payoff of the same mean. At an auxiliary profile every supported action is optimal in isolation. The question is whether using the prescribed mixture is also optimal.
+
+\section{Exact worst-case regret}\label{sec:exact}
+Consider $V_\lambda(X)=\E X-\lambda\V X$. The identity
+\[
+ V_\lambda(X)=\E[X-\lambda X^2]+\lambda(\E X)^2
+\]
+shows that $V_\lambda$ is convex in lottery probabilities: the first term is linear and the second convex. It also shows that $V_\lambda$ strictly respects first-order stochastic dominance for $0\le\lambda\le1/2$, and this restriction is sharp.
+
+\begin{proposition}\label{prop:dominance}
+For $\lambda\ge0$, $V_\lambda$ strictly respects first-order stochastic dominance on all finite lotteries in $[0,1]$ exactly when $\lambda\le1/2$.
+\end{proposition}
+\begin{proof}
+Let $\lambda\le1/2$. The derivative $1-2\lambda u$ is positive on $[0,1)$, so $u-\lambda u^2$ is strictly increasing on $[0,1]$; its expectation therefore strictly increases under strict dominance. The squared mean does not decrease under dominance, since payoffs are nonnegative.
+
+Conversely, let $\lambda>1/2$ and take $p>0$ so small that $2\lambda(1-p)>1$. A lottery paying $b$ with probability $p$ and zero otherwise has score $pb-\lambda p(1-p)b^2$, whose derivative in $b$ is $p\{1-2\lambda(1-p)b\}$, negative near $b=1$. Raising the high prize there strictly improves the lottery in the sense of stochastic dominance and lowers its score.
+\end{proof}
+That mean--variance preferences are monotone only on part of their domain is known; see Maccheroni, Marinacci, Rustichini and Taboga (2009), who construct the closest monotone preferences.
+
+\begin{theorem}[Exact cubic law]\label{th:main}
+For every $\lambda\ge0$ and every $G\in\G$, each auxiliary profile has regret at most $\lambda^3/64$. For $0\le\lambda\le1$,
+\[
+ \R(V_\lambda)=\max_{G\in\G} r(G,V_\lambda)=\lambda^3/64.
+\]
+For each such $\lambda$ a two-player game with two actions per player attains equality. Its unique minimizing profile gives each action probability $1/2$.
+\end{theorem}
+
+\subsection{Upper bound}
+Write $m_a=\E_{P_a}X$ and $v_a=\V_{P_a}X$. With $a$ drawn according to $p$, the law of total variance gives
+\begin{equation}\label{eq:var}
+ V_\lambda\Big(\sum_a p_aP_a\Big)
+ =\sum_a p_a(m_a-\lambda v_a)-\lambda\V_p(m_a).
+\end{equation}
+So for $\lambda>0$ an own mixture is a best reply exactly when it uses only highest-scoring actions and the conditional means are constant across its support. At an auxiliary profile the tied scores give $m_a=s_*+\lambda v_a$ on the support. Consequently, by Lemma~\ref{lem:aux},
+\begin{equation}\label{eq:identity}
+ R_i=\lambda\V_p(m_a)=\lambda^3\V_p(v_a).
+\end{equation}
+For any random variable $Z$ with values in an interval of length $d$, $\V Z\le d^2/4$, by taking squared deviations from the midpoint. Applied to the payoff, this gives $v_a\in[0,1/4]$; applied to $v_a$, it gives $\V_p(v_a)\le1/64$. Equation~(\ref{eq:identity}) then gives the upper bound $\lambda^3/64$ at every auxiliary profile, and Lemma~\ref{lem:aux} gives an auxiliary profile in every game. The argument uses no bound on the size of the game.
+
+\subsection{Lower bound over every profile}
+Fix $0\le\lambda\le1$ and put $t=1/2-\lambda/4$ and $U=\lambda^3/64$. Consider the following game, with the row player's payoff first:
+\begin{equation}\label{eq:game}
+\begin{array}{c|cc}
+ & L & R\\ \hline
+ T &(1,0)&(0,t)\\
+ B &(t,1)&(t,t)
+\end{array}
+\end{equation}
+Row takes a risk with $T$ and column with $L$; the other action guarantees $t$. Let $x$ and $y$ denote the probabilities of $T$ and $L$.
+
+\emph{Step 1: the regret formula.} The risky action succeeds with probability $q=y$ for row and $q=1-x$ for column. For either player write $p$ for her own probability of the risky action and $z=q-1/2$. The risky score minus the sure score is
+\[
+ q-\lambda q(1-q)-t=z(1+\lambda z).
+\]
+Its sign is the sign of $z$, since $1+\lambda z\ge1/2$. Let $w$ be the probability of the worse pure action, with $w=0$ at a tie. The conditional means are $q$ and $t$, and $q-t=z+\lambda/4$. By~(\ref{eq:split}) and~(\ref{eq:var}) the player's regret is
+\begin{equation}\label{eq:formula}
+ w|z|(1+\lambda z)+\lambda p(1-p)(\lambda/4+z)^2.
+\end{equation}
+At $x=y=1/2$ both regrets equal $U$. We show that at every other profile at least one regret exceeds $U$. Put $d=\max\{|x-1/2|,|y-1/2|\}$.
+
+\emph{Step 2: near the center, $0<d\le1/4$.} Row faces $|z|=|y-1/2|$ and column faces $|z|=|x-1/2|$; choose a player facing $|z|=d$. Her own probability $p$ is within $d$ of $1/2$, so she places at least $1/2-d$ on the worse action. Since $1+\lambda z\ge1-\lambda d$, $d\le1/4$ and $\lambda\le1$, her first term in~(\ref{eq:formula}) is at least
+\[
+ (1/2-d)(1-\lambda d)d\ge \tfrac14\cdot\tfrac34\, d=3d/16.
+\]
+For the second term, $p(1-p)\ge1/4-d^2\ge0$. Since $z\ge-d$, the square satisfies $(\lambda/4+z)^2=\lambda^2/16+\lambda z/2+z^2\ge\lambda^2/16-\lambda d/2$. Hence
+\begin{align*}
+ \lambda p(1-p)(\lambda/4+z)^2
+ &\ge\lambda\Big(\tfrac14-d^2\Big)(\lambda/4+z)^2
+ \ge\lambda\Big(\tfrac14-d^2\Big)\Big(\tfrac{\lambda^2}{16}-\tfrac{\lambda d}2\Big)\\
+ &=U-\frac{\lambda^3d^2}{16}-\frac{\lambda^2d}{8}+\frac{\lambda^2d^3}{2}
+ \ge U-\frac{d}{64}-\frac{8d}{64}=U-\frac{9d}{64},
+\end{align*}
+where the last step drops $\lambda^2d^3/2\ge0$ and uses $\lambda\le1$ and $d\le1/4$. The player's regret therefore exceeds $U$ by at least $3d/16-9d/64=3d/64>0$.
+
+\emph{Step 3: away from the center, $d>1/4$.} If one displacement is at most $1/4$, take the player whose own probability has that displacement: row if $|x-1/2|\le1/4$, column if $|y-1/2|\le1/4$. She faces $|z|=d>1/4$, so her score difference is at least $|z|(1-\lambda|z|)\ge(1/4)(1-\lambda/4)\ge1/8$ in absolute value, since $s(1-\lambda s)$ increases on $[1/4,1/2]$ for $\lambda\le1$; and she puts at least $1/4$ on each action, so her regret is at least $1/32$. If both displacements exceed $1/4$, row puts a majority on her worse action when $x-1/2$ and $y-1/2$ have opposite signs, and column does so when they have the same sign. That player's regret is at least $(3/4)(3/16)>1/16$. Both bounds exceed $U\le1/64$. This proves Theorem~\ref{th:main}. \hfill$\square$
+
+\subsection{Equality, near equality and the payoff values}
+The next result restricts \emph{every} game that attains the bound. In particular, sharpness at each parameter and sharpness along a fixed game are different claims.
+
+\begin{proposition}\label{prop:rigid}
+Let $0<\lambda\le1$. If $r(G,V_\lambda)=\lambda^3/64$, then at every auxiliary profile some player puts half of her probability on actions paying $t=1/2-\lambda/4$ for certain and half on actions paying zero and one with equal probabilities. In particular, a fixed finite game attains the bound for only finitely many $\lambda$ in $(0,1]$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} By Theorem~\ref{th:main} every auxiliary profile has maximal regret at most the bound, and at least $r(G,V_\lambda)$; so it equals the bound. Take a player who attains it, and let $Z=4v_a$, a random variable in $[0,1]$ under her own mixture. By~(\ref{eq:identity}), $4\V Z=1$.
+
+\emph{Step 2.} For any random variable $Z$ in $[0,1]$,
+\begin{equation}\label{eq:stability}
+ 1-4\V Z=(2\E Z-1)^2+4\E[Z(1-Z)].
+\end{equation}
+Both terms on the right vanish, so $Z$ takes the values zero and one with probability $1/2$ each.
+
+\emph{Step 3.} An action with $v_a=1/4$ has a payoff law on $[0,1]$ with variance $1/4$. Since $\V X\le(\E X)(1-\E X)\le1/4$ for $X\in[0,1]$, with equality in the first inequality only if $X^2=X$ almost surely, this law is the even lottery on zero and one, whose score is $1/2-\lambda/4=t$. The other supported actions have $v_a=0$, so they pay a sure amount, and by the tie this amount is $t$.
+
+\emph{Step 4.} Some cell of the game therefore contains the payoff $t=1/2-\lambda/4$. A finite game has finitely many payoff values, and each determines at most one $\lambda$.
+\end{proof}
+For a quantitative version, let $0<\lambda\le1$ and suppose $r(G,V_\lambda)\ge(1-\eta)\lambda^3/64$ with $0\le\eta\le1$. At every auxiliary profile some player has regret at least $(1-\eta)\lambda^3/64$, so that $1-4\V Z\le\eta$ for her $Z=4v_a$. Since both terms on the right of~(\ref{eq:stability}) are nonnegative and $Z(1-Z)\ge h(1-h)$ when $h\le Z\le1-h$, she satisfies $|\E Z-1/2|\le\sqrt{\eta}/2$ and, for $0<h<1/2$,
+\[
+ \Pr(h\le Z\le1-h)\le\frac{\eta}{4h(1-h)}.
+\]
+Thus even near the bound some player's conditional variances must concentrate near the two extremes $0$ and $1/4$.
+
+If every player has at most two distinct payoff values, the classical (expected-payoff) equilibria remain equilibria for $0\le\lambda\le1$. Indeed, with values $a<b$ and probability $p$ of the upper value, the score is $a+(b-a)p-\lambda(b-a)^2p(1-p)$, whose derivative in $p$ is at least $(b-a)\{1-\lambda(b-a)\}\ge0$ and vanishes at most at one point, so the score is strictly increasing in $p$; and $p$ is linear in the player's own mixture. Each player's evaluation is then a strictly increasing function of her expected payoff, so her best replies are the expected-payoff best replies, and every Nash equilibrium of the expected-payoff game has regret zero. This is monotonicity on a \emph{fixed two-point support}, weaker than the property in Proposition~\ref{prop:dominance}. The game~(\ref{eq:game}) uses three payoff values per player.
+
+\section{Smooth penalties and a fixed-game lower bound}\label{sec:smooth}
+Let $\phi:[0,1]\to\mathbb R$ be convex and twice continuously differentiable on the closed interval (with one-sided derivatives at the endpoints), and let $\lambda\ge0$. Define
+\begin{align*}
+ V_{\lambda,\phi}(X)&=\E X-\lambda\{\E\phi(X)-\phi(\E X)\},\\
+ D(t)&=(1-t)\phi(0)+t\phi(1)-\phi(t).
+\end{align*}
+At mean $t$ the unscaled penalty lies between zero and $D(t)$, by Jensen's inequality and the chord through the endpoints. Both bounds are attained, by a constant and by a lottery on $\{0,1\}$ respectively. Adding an affine function to $\phi$ does not change the penalty. After subtracting the tangent at zero, $\phi$ is nondecreasing with derivative at most $\phi'(1)-\phi'(0)$, so $u-\lambda\phi(u)$ is strictly increasing when $0\le\lambda\{\phi'(1)-\phi'(0)\}<1$. Writing $V_{\lambda,\phi}(X)=\E[X-\lambda\phi(X)]+\lambda\phi(\E X)$ then gives strict respect for first-order dominance in that range. For $\phi(u)=u^2$, $V_{\lambda,\phi}=V_\lambda$.
+
+\begin{theorem}[Smooth Jensen penalties]\label{th:smooth}
+For each such $\phi$,
+\begin{equation}\label{eq:smooth}
+ \lim_{\lambda\downarrow0}\frac{\R(V_{\lambda,\phi})}{\lambda^3}
+ =\frac18\max_{0\le t\le1}\phi''(t)D(t)^2 .
+\end{equation}
+One fixed two-by-two game, chosen as a function of $\phi$ alone, attains the limiting coefficient.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: upper bound.} The evaluation is convex in probabilities. At an auxiliary profile each supported mean satisfies $m_a=s_*+\lambda d_a$, where the penalty $d_a$ lies in $[0,D(m_a)]$. The interval $I$ spanned by these means therefore has length at most $\lambda\max_I D$. By Lemma~\ref{lem:aux}, at this profile
+\[
+ R_i=\lambda\Big\{\sum_a p_a\phi(m_a)-\phi\Big(\sum_a p_a m_a\Big)\Big\}.
+\]
+A Taylor expansion around the average mean bounds the braces by $(\max_I\phi'')\V_p(m_a)/2$, and $\V_p(m_a)\le|I|^2/4$. Consequently
+\[
+ R_i/\lambda^3\le (\max_I\phi'')(\max_I D)^2/8.
+\]
+The two maxima need not occur at the same point. Let $a,b\in I$ be points where $\phi''$ and $D$ attain their maxima over $I$. Then $|a-b|\le|I|\le\lambda\max_{[0,1]}D$. Let $\omega$ be a modulus of continuity of $D$ on $[0,1]$, put $K=\max_{[0,1]}\phi''$ and $\delta=\omega(\lambda\max_{[0,1]}D)$. Since $\phi''\ge0$,
+\[
+ \phi''(a)D(b)^2\le\phi''(a)\{D(a)+\delta\}^2
+ \le\max_{0\le t\le1}\phi''(t)D(t)^2+K\{2\delta\max_{[0,1]}D+\delta^2\}.
+\]
+The last term does not depend on the game or the player and tends to zero with $\lambda$. This justifies taking the supremum over games before the limit.
+
+\emph{Step 2: the fixed game.} If $\phi$ is affine, all evaluations reduce to expectation and both sides of~(\ref{eq:smooth}) are zero. Otherwise $D$ is positive in the interior and $\phi''$ is positive somewhere in the interior, so the maximum in~(\ref{eq:smooth}) is positive and attained at an interior point $t$. Keep this $t$ fixed in the game
+\begin{equation}\label{eq:fixed}
+ H_t=\begin{array}{c|cc}
+ & L & R\\ \hline
+ T &(1,0)&(0,1)\\
+ B &(t,1)&(t,0)
+ \end{array}.
+\end{equation}
+At $\lambda=0$ the row and column payoff differences between the first and the second action are $y-t$ and $1-2x$. The best replies cycle, so there is no pure equilibrium, and the unique equilibrium is $(x,y)=(1/2,t)$.
+
+\emph{Step 3: minimizing profiles converge.} Let $(x_\lambda,y_\lambda)$ be any minimizing profile. The evaluations are within $\lambda\max D$ of expectation uniformly, so the regret functions converge uniformly to the expected-payoff regret, with error at most twice that amount. Compactness and uniqueness of the equilibrium at $\lambda=0$ imply $(x_\lambda,y_\lambda)\to(1/2,t)$.
+
+\emph{Step 4: lower bound.} Suppress the subscripts. Row's two scores are $y-\lambda D(y)$ for $T$, whose payoff takes the values zero and one, and $t$ for $B$. By the first term in~(\ref{eq:split}) and Step 1,
+\[
+ \min(x,1-x)\,|y-\lambda D(y)-t|\le r(H_t,V_{\lambda,\phi})=O(\lambda^3).
+\]
+Since $\min(x,1-x)\to1/2$, this gives $(y-t)/\lambda\to D(t)$. The second term in~(\ref{eq:split}) for row is
+\[
+ \lambda\{x\phi(y)+(1-x)\phi(t)-\phi(xy+(1-x)t)\}
+ =\lambda x(1-x)(y-t)^2\Big(\frac{\phi''(t)}2+o(1)\Big),
+\]
+which divided by $\lambda^3$ tends to $\phi''(t)D(t)^2/8$. So $\liminf_{\lambda\downarrow0} r(H_t,V_{\lambda,\phi})/\lambda^3$ is at least the right side of~(\ref{eq:smooth}), and Step 1 gives the reverse inequality.
+\end{proof}
+For $\phi(u)=u^2$, $D(t)=t(1-t)$ and the maximum in~(\ref{eq:smooth}) is attained at $t=1/2$. Hence $r(H_{1/2},V_\lambda)/\lambda^3\to1/64$. By comparison, at the classical equilibrium $(1/2,1/2)$ of this same game row loses exactly $\lambda/8$ and column loses nothing. The two row actions have equal means there, but their variances differ by $1/4$. The freedom to change the profile accounts for the difference between linear and cubic regret.
+
+\section{A linear law for Gini dispersion}\label{sec:gini}
+Theorem~\ref{th:smooth} uses a special feature of Jensen penalties: at an auxiliary profile the loss from mixing depends on the spread of a single statistic, the conditional mean. A different dispersion penalty can distinguish laws with identical means. To see the strategic consequences, consider the Gini mean difference, a measure used in the analysis of risk and stochastic dominance (Yitzhaki, 1982). Let $X'$ be an independent copy of $X$ and define
+\[
+ W_\lambda(X)=\E X-\frac{\lambda}{2}\E|X-X'|.
+\]
+For the survival function $f(z)=\Pr(X>z)$, write $\int$ for integration over $[0,1]$ with respect to Lebesgue measure. The probability that exactly one of two independent draws exceeds $z$ is $2f(z)(1-f(z))$. Integrating over thresholds gives $\E|X-X'|=2\int f(1-f)$ and
+\begin{equation}\label{eq:W}
+ W_\lambda(X)=\int\big[(1-\lambda)f+\lambda f^2\big].
+\end{equation}
+This functional is convex in probability mixtures, since survival functions mix linearly. It strictly respects first-order dominance for $0\le\lambda\le1$, because $(1-\lambda)u+\lambda u^2$ is strictly increasing on $[0,1]$. Its uniform distance from expectation is exactly $\lambda/4$, attained by the even lottery on zero and one.
+
+\begin{theorem}[Gini dispersion]\label{th:gini}
+For $0\le\lambda\le1$,
+\[
+ \R(W_\lambda)\le \lambda/16+\lambda^2/2,\qquad
+ \lim_{\lambda\downarrow0}\frac{\R(W_\lambda)}{\lambda}
+ =\lim_{\lambda\downarrow0}\frac{r(H_{1/2},W_\lambda)}{\lambda}
+ =\frac1{16}.
+\]
+\end{theorem}
+
+The key bound concerns decreasing functions with a common integral. A pointwise bound on the variances would lose a factor of four.
+
+\begin{lemma}\label{lem:ball}
+Let $0\le F\le1$ be weakly decreasing on $[0,1]$ with $\int F=s$, and let $c_s(z)=(s+\mathbf 1_{\{z<s\}})/2$. Then
+\[
+ \int(F-c_s)^2\le s(1-s)/4.
+\]
+The constant function $s$ and the indicator of $[0,s)$ attain equality.
+\end{lemma}
+\begin{proof}
+Expanding the square and using $\int F=s$ gives
+\[
+ \int(F-c_s)^2=\frac{s(1-s)}4+\int F^2-\int_0^s F.
+\]
+It remains to show that the last two terms sum to at most zero. For $0<s<1$,
+\[
+ \int_0^s F-\int F^2
+ =\int(\mathbf 1_{\{z<s\}}-F(z))(F(z)-F(s))\dd z\ge0 .
+\]
+The identity holds because the first factor integrates to zero. The integrand is nonnegative: for $z<s$ both factors are nonnegative, and for $z>s$ both are nonpositive, since $F$ is decreasing. The cases $s=0$ and $s=1$ follow directly, since then $F=s$ almost everywhere. Substitution gives equality for both stated functions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gini}]
+\emph{Step 1: the regret at an auxiliary profile.} At an auxiliary profile write $f_a$ for the survival function of a supported action and $s$ for the common score. By~(\ref{eq:W}) and Lemma~\ref{lem:aux}, the regret is
+\begin{equation}\label{eq:ginireg}
+ R_i=\lambda\int \V_p(f_a(z))\dd z.
+\end{equation}
+
+\emph{Step 2: normalization.} The mean $m_a=\int f_a$ satisfies $m_a-s=\lambda\int f_a(1-f_a)\in[0,\lambda/4]$. For $m_a>0$ put $F_a=(s/m_a)f_a$, and otherwise $F_a=0$. Each $F_a$ is decreasing, takes values in $[0,1]$, has integral $s$, and satisfies $\int|f_a-F_a|=m_a-s\le\lambda/4$.
+
+\emph{Step 3: upper bound.} Since all functions involved take values in $[0,1]$, $(f_a-c_s)^2-(F_a-c_s)^2\le2|f_a-F_a|$. Hence
+\begin{align*}
+ \int\V_p(f_a(z))\dd z
+ &\le\sum_a p_a\int(f_a-c_s)^2\\
+ &\le\sum_a p_a\Big(\int(F_a-c_s)^2+2\int|f_a-F_a|\Big)
+ \le\frac1{16}+\frac\lambda2 .
+\end{align*}
+The first inequality holds because, for each $z$, $\V_p(f_a(z))=\min_c\sum_ap_a(f_a(z)-c)^2$; we take $c=c_s(z)$, which is the same for all supported actions because their scores coincide. The second holds because $(f_a-c_s)^2-(F_a-c_s)^2=(f_a-F_a)(f_a+F_a-2c_s)$ and $|f_a+F_a-2c_s|\le2$. The last uses Lemma~\ref{lem:ball}, which applies because $0\le s\le m_a$, so that $F_a$ is weakly decreasing with values in $[0,1]$ and integral $s$, together with $s(1-s)/4\le1/16$ and $\int|f_a-F_a|=m_a-s\le\lambda/4$. With~(\ref{eq:ginireg}) and Lemma~\ref{lem:aux} this gives $\R(W_\lambda)\le\lambda/16+\lambda^2/2$.
+
+\emph{Step 4: lower bound in $H_{1/2}$.} As $\lambda\downarrow0$, every sequence of minimizing profiles of $H_{1/2}$ tends to $(1/2,1/2)$, by uniform convergence as in Step 3 of the proof of Theorem~\ref{th:smooth}. Row's two survival functions are the constant $y$ (almost everywhere on $[0,1]$) and the indicator of $[0,1/2)$. At any profile the mixing term in~(\ref{eq:split}) alone therefore gives
+\[
+ R_{\rm row}\ge\lambda x(1-x)
+ \Big\{\tfrac12(1-y)^2+\tfrac12 y^2\Big\}.
+\]
+At a minimizing profile the right side divided by $\lambda$ tends to $1/16$. This matches the upper bound.
+\end{proof}
+
+\section{Implications and scope}\label{sec:scope}
+Write $\varepsilon=\sup_X|V(X)-\E X|$, where the supremum is over all finite lotteries in $[0,1]$. Both $V_\lambda$ and $W_\lambda$ have $\varepsilon=\lambda/4$. Table~\ref{tab:rates} expresses their worst cases in these units. The last two rows use the wider classes defined in Appendix~\ref{app:uniform}.
+\begin{table}[ht]
+\centering
+\caption{Worst-case minimum regret at uniform distance $\varepsilon$ from expectation}\label{tab:rates}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Evaluation or class & Worst case & Range or limit\\
+\midrule
+Mean--variance $V_\lambda$ & $\varepsilon^3$ & $0\le\varepsilon\le1/4$\\
+Gini dispersion $W_\lambda$ & $\varepsilon/4+o(\varepsilon)$ & $\varepsilon\downarrow0$\\
+Nonpositive perturbations & $\varepsilon$ & $0<\varepsilon\le1/144$\\
+Two-sided perturbations & $2\varepsilon$ & $0<\varepsilon\le1/144$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.8\linewidth]{../figures/fixed_game_regret.pdf}
+\caption{Minimum regret of the fixed game $H_{1/2}$ of~(\ref{eq:fixed}), normalized by the worst-case coefficients: $64\,r(H_{1/2},V_\lambda)/\lambda^3$ for mean--variance and $16\,r(H_{1/2},W_\lambda)/\lambda$ for Gini dispersion (computed; Section~\ref{sec:programs}). Both tend to $1$ as $\lambda\to0$, as Theorems~\ref{th:smooth} and~\ref{th:gini} state.}
+\label{fig:fixed}
+\end{figure}
+The first two rows compare specific preferences; both strictly respect dominance for $\varepsilon\le1/8$. Figure~\ref{fig:fixed} shows how a single fixed game approaches the two coefficients: under mean--variance its minimum regret stays below $\lambda^3/64$, and under Gini dispersion it lies above $\lambda/16$ but below the bound of Theorem~\ref{th:gini}. The last two rows take the supremum over all eligible evaluations as well as over games. The small parameter range there suffices for the constructions; no maximality of that range is claimed.
+
+The difference between the first two rows is visible in a single decision. At the expected-payoff equilibrium of $H_{1/2}$, one row action pays a sure half and the other pays zero or one with equal probabilities. Their means agree, but the integrated squared distance between their survival functions is $1/4$. Small adjustments of the profile can balance their mean--variance scores while leaving only a small difference in means. The same adjustments cannot remove the separation of the survival functions. Equations~(\ref{eq:identity}) and~(\ref{eq:ginireg}) translate these facts into different rates.
+
+The results depend on the unit of payoff. For payoffs in $[a,a+L]$ with $L>0$, writing $X=a+LY$ gives $V_\lambda(X)=a+LV_{\lambda L}(Y)$. Thus the sharp value is $\lambda^3 L^4/64$ when $\lambda L\le1$. A common normalization is indispensable when comparing different games.
+
+The upper bound also allows player-specific coefficients $\lambda_i\ge0$, by the same fixed point (Lemma~\ref{lem:aux} holds verbatim when each player has her own continuous evaluation): player $i$ then loses at most $\lambda_i^3/64$, which gives a uniform bound in terms of the largest coefficient. The matching example shows sharpness when the two coefficients coincide. It does not settle the optimal bound for a prescribed pair of unequal coefficients.
+
+\section{Programs and saved outputs}\label{sec:programs}
+The program \texttt{check\_lower\_bound.py}, in the folder \texttt{code} of the repository, gives a second check of the lower bound of Theorem~\ref{th:main} for the game~(\ref{eq:game}), in exact rational arithmetic with SymPy. It writes its result to \texttt{results/check\_lower\_bound.out}.
+
+\emph{Step 1: the formulas.} The program starts from the raw moments of a player who plays the risky action with probability $p$ and succeeds with probability $q$,
+\[
+ M_1=pq+(1-p)t,\qquad M_2=pq+(1-p)t^2,
+\]
+and forms the score $M_1-\lambda(M_2-M_1^2)$. It checks convexity in $p$ by identifying the second derivative with $2\lambda(q-t)^2$, checks the formula $z(1+\lambda z)$ for the difference of the pure scores, and checks equality with $\lambda^3/64$ at the center.
+
+\emph{Step 2: the regions.} For each of the four sign pairs of $(x-1/2,y-1/2)$ it uses five regions. In the two central triangles the absolute displacements are $(d,vd)$ or $(vd,d)$ with $d=u/4$. In the next two rectangles they are $((1+u)/4,v/4)$ or the reverse, and in the last region $((1+u)/4,(1+v)/4)$. Here $u,v,\lambda$ range independently over $[0,1]$. In each region the program takes the player chosen in the proof and subtracts $\lambda^3/64$ from that player's gain. In the central triangles it first divides by $d$; the center itself is the equality case of Step 1.
+
+\emph{Step 3: Bernstein coefficients.} Each resulting polynomial in $(\lambda,u,v)$ is written in a tensor product of Bernstein bases. In one variable the identity used is
+\[
+ x^k=\sum_{j=k}^n\frac{\binom jk}{\binom nk}
+ \binom nj x^j(1-x)^{n-j},\qquad 0\le k\le n.
+\]
+The basis functions are nonnegative and sum to one, so strict positivity of all coefficients proves positivity on the whole cube. All twenty regions pass in exact rational arithmetic, and the smallest coefficient is $1/32$, attained in two of the rectangles. In the central triangles the polynomials are divided by $d$ first, so their coefficients do not give a uniform positive margin of the excess regret as profiles approach the center.
+
+\emph{Step 4: the opening example.} The program also checks, in exact fractions, the example of the introduction. For $\lambda=1/2$ the sure payoff in~(\ref{eq:game}) is $3/8$. At the center each player receives $0$, $3/8$ and $1$ with probabilities $1/4$, $1/2$ and $1/4$. The first two raw moments are $7/16$ and $41/128$, the variance is $33/256$ and the score is $191/512$. Both pure actions have score $192/512$, so the gain from the best deviation is $1/512=\lambda^3/64$; by convexity no mixture does better than the better pure action.
+
+The program uses no data, random numbers or numerical tolerances. It checks the extremal game of Theorem~\ref{th:main} over the whole range of parameters and profiles. The universal upper bound and the other results rest on the proofs in the text.
+
+The program \texttt{fixed\_game\_regret.py} computes, in floating point, the minimum regret of the fixed game $H_{1/2}$ under $V_\lambda$ and under $W_\lambda$ for 41 values of $\lambda$ between $0.01$ and $1$, and draws Figure~\ref{fig:fixed}; it writes \texttt{results/fixed\_game\_regret.csv}. Both evaluations are convex, so each player's best deviation is pure, and the minimum over profiles is found by a grid of $201\times201$ profiles followed by a nested golden-section search around the best grid points. As checks, the result lies below the grid minimum, below the regret at the auxiliary profile, and below the upper bounds of Theorems~\ref{th:main} and~\ref{th:gini}. At $\lambda=0.01$ the normalized values are $0.99995$ and $1.00002$; at $\lambda=1$ they are $0.685$ and $1.121$. These are computed values, not proofs.
+
+\section{Limits}\label{sec:limits}
+\emph{Worst case.} Theorem~\ref{th:main} is a statement about the worst case over all finite games with payoffs in $[0,1]$; in a given game the minimum regret can be much smaller. The constants refer to the stated evaluations on this payoff scale, and they change with the unit of payoff (Section~\ref{sec:scope}).
+
+\emph{Range of the parameter.} The upper bound $\lambda^3/64$ holds for every $\lambda\ge0$, but its sharpness is proved only for $\lambda\le1$. For $1/2<\lambda\le1$ the evaluation $V_\lambda$ does not respect first-order stochastic dominance on all lotteries in $[0,1]$ (Proposition~\ref{prop:dominance}); dominance holds only up to $\lambda=1/2$.
+
+\emph{Fixed games.} For each $\lambda$ the extremal game depends on $\lambda$; a fixed finite game attains the bound for only finitely many $\lambda$ (Proposition~\ref{prop:rigid}), and the fixed games of Theorems~\ref{th:smooth} and~\ref{th:gini} attain the coefficients only in the limit $\lambda\to0$.
+
+\emph{Gini dispersion.} Theorem~\ref{th:gini} gives the exact coefficient only in the limit; the bound $\lambda/16+\lambda^2/2$ is not shown to be sharp at any positive $\lambda$.
+
+\emph{Coefficients.} Sharpness is shown for equal coefficients of the players. For player-specific coefficients only the upper bound $\max_i\lambda_i^3/64$ is proved.
+
+\emph{Earlier work.} The existence of auxiliary profiles (Lemma~\ref{lem:aux}) is known from Crawford (1990) for two players and from Brautbar, Kearns and Syed (2010), and the identity behind~(\ref{eq:var}) is the law of total variance.
+
+\emph{Model.} Players draw their actions independently and evaluate the law of the realized payoff; deviations are chosen before the own draw, and no mediator or correlation device is allowed. The exact check of Section~\ref{sec:programs} covers only the extremal game of Theorem~\ref{th:main}, and Figure~\ref{fig:fixed} is computed in floating point for one fixed game.
+
+\section{Conclusion}
+With mean--variance evaluation, exact equilibrium can fail to exist at arbitrarily small positive risk penalties (Crawford, 1990; Brautbar, Kearns and Syed, 2010), yet every finite game admits independent play within $\lambda^3/64$ of optimal unilateral behavior. The sharp example needs only two actions per player. Its lower bound holds after arbitrary changes of both mixtures, which distinguishes a limitation of independent play from the cost of a particular selection rule.
+
+Two questions remain. First, what is the exact worst case for Gini dispersion at a fixed positive $\lambda$? The comparison of nearby means in Theorem~\ref{th:gini} leaves a second-order error. Second, which lottery statistics determine the order of regret for other convex evaluations? The smooth and Gini cases suggest examining how much the statistic that governs the loss from mixing can vary across pure actions with equal scores.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemma~\ref{lem:aux}, Proposition~\ref{prop:dominance}, Theorem~\ref{th:main}, Proposition~\ref{prop:rigid} and the estimates after it, the remark on two payoff values, Theorem~\ref{th:smooth}, Lemma~\ref{lem:ball}, Theorem~\ref{th:gini}, the scaling and player-specific remarks of Section~\ref{sec:scope}, and Proposition~\ref{prop:general}. \emph{Proved and checked by exact computation:} the lower bound of Theorem~\ref{th:main} for the game~(\ref{eq:game}), by a Bernstein certificate over all parameters and profiles, and the opening example. \emph{Computed:} the values of Figure~\ref{fig:fixed} (floating point). \emph{Taken from the literature:} the existence of auxiliary profiles (Crawford, 1990, for two players; Brautbar, Kearns and Syed, 2010), Kakutani's fixed-point theorem, the law of total variance, Taylor's theorem, and the properties of the Wasserstein distance $W_1$ on a compact interval used in Appendix~\ref{app:uniform}.
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: the results are worst cases over all finite games with payoffs in $[0,1]$; sharpness of the cubic law is proved for $\lambda\le1$, while $V_\lambda$ respects stochastic dominance only up to $\lambda=1/2$; the Gini bound is not shown to be sharp at a fixed positive $\lambda$; sharpness is shown for equal coefficients only.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/cost-of-private-randomization}. Section~\ref{sec:programs} describes them, and the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+\appendix
+\section{Sharp bounds under uniform perturbations}\label{app:uniform}
+For this appendix let $\mathcal C_\varepsilon$ consist of the evaluations on laws in $[0,1]$ that are continuous in the weak topology, preserve certain payoffs, strictly respect first-order dominance, and satisfy $|V(X)-\E X|\le\varepsilon$. Let $\mathcal C_\varepsilon^-$ further require $V(X)\le\E X$. This last restriction means that each lottery is weakly worse than its sure mean; it does not impose monotonicity under every mean-preserving spread, and the evaluations need not be convex.
+
+\begin{proposition}\label{prop:general}
+For $0<\varepsilon\le1/144$,
+\[
+ \sup_{V\in\mathcal C_\varepsilon^-}\R(V)=\varepsilon,\qquad
+ \sup_{V\in\mathcal C_\varepsilon}\R(V)=2\varepsilon.
+\]
+Both suprema are attained in the same fixed two-by-two game.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: upper bounds.} At a classical Nash equilibrium the expected gain of every deviation is nonpositive. Replacing expectation by $V$ changes a gain by at most $\varepsilon$ in the one-sided class and by at most $2\varepsilon$ in the two-sided class. This proves the upper bounds without convexity.
+
+\emph{Step 2: the game and the perturbations.} For the lower bounds use the payoff matrices
+\[
+ A=\tfrac13\begin{pmatrix}3&0\\1&2\end{pmatrix},
+ \qquad B=\tfrac13\begin{pmatrix}0&3\\2&1\end{pmatrix}
+\]
+of row and column. Each player has four distinct payoff values in $S=\{0,1/3,2/3,1\}$, one in each cell. For a probability vector $p$ on $S$ write $[u]_0^1=\max(0,\min(1,u))$ and set
+\[
+ a(p)=[16\min_j p_j]_0^1,\qquad b(p)=[8(1-\max_j p_j)]_0^1.
+\]
+Use $V=\E X+\varepsilon H$ with $H^-=-a$ in the one-sided case and $H^\pm=b(1-2a)$ in the two-sided case. Both vanish at point masses. Here the total variation distance of two laws on $S$ is $\max_{E\subseteq S}|p(E)-p'(E)|=\frac12\sum_j|p_j-p'_j|$. The Lipschitz constants of $H^-$ and $H^\pm$ in total variation are at most $16$ and $8+2\cdot16=40$, respectively, since the smallest and the largest coordinate each change by at most the total variation, $|1-2a|\le1$ and $0\le b\le1$.
+
+\emph{Step 3: inside a rectangle.} Let $x,y$ again be the probabilities of the first actions. In the rectangle $1/6\le x\le1/3$, $3/8\le y\le5/8$, every cell has probability at least $1/16$, so each payoff value of each player has probability at least $1/16$ and the largest has probability at most $13/16$. Hence $a=b=1$, and both perturbations equal $-1$. After any pure deviation two payoff values have probability zero and the largest probability is at most $5/6$, so $a=0$, $b=1$, $H^-=0$ and $H^\pm=1$. The best pure deviation in expected payoff has a nonnegative expected gain, so it gains at least $\varepsilon$, respectively $2\varepsilon$.
+
+\emph{Step 4: outside the rectangle.} There the classical regret is at least $1/36$. Indeed, the first-minus-second action differences are $(4y-2)/3$ for row and $(1-4x)/3$ for column. If $x$ is in its interval and $y$ is not, row loses at least $(1/6)(1/6)$. If $x<1/6$, column loses at least $1/24$ when $y\le5/8$ and row at least $5/36$ otherwise. If $x>1/3$, column loses at least $1/24$ when $y\ge3/8$ and row at least $1/18$ otherwise. Subtracting even $2\varepsilon$ leaves at least $2\varepsilon$, since $\varepsilon\le1/144$.
+
+\emph{Step 5: extension to all laws.} It remains to extend each $H$ to all payoff laws in $[0,1]$ so that $V$ lies in the class. Let $W_1$ be the smallest expected absolute difference over couplings. On laws supported in $S$, $W_1(\mu,\nu)=\frac13\sum_{k=0}^{2}|F_\mu(k/3)-F_\nu(k/3)|$ for the distribution functions $F_\mu,F_\nu$. Each atom difference is the difference of two consecutive terms of this sum, so $W_1$ is at least one third of the total variation and $H$ is $120$-Lipschitz in $W_1$ there. Assign the value zero to every point mass. This keeps the constant $120$: a law supported in $S$ has a median in $S$, where $H$ vanishes, and the median minimizes the expected distance to a point. On the resulting domain $D_0$ set
+\[
+ \widehat H(\mu)=\inf_{\nu\in D_0}\{H(\nu)+120W_1(\mu,\nu)\}
+\]
+and truncate to $[-1,0]$ or $[-1,1]$ as appropriate. The triangle inequality gives agreement with $H$ on $D_0$ and the same Lipschitz constant. On a compact interval $W_1$ metrizes weak convergence, so $\widehat H$ is weakly continuous. For stochastically ordered laws the quantile coupling shows that $W_1$ equals the difference of the means; since $120\varepsilon<1$, the perturbed evaluation strictly respects dominance. Point masses keep their value. The game uses only laws supported in $S$, so the extension leaves its regret unchanged.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{beauchene} Beauch\^ene, D. (2016).
+Solution concepts for games with ambiguous payoffs.
+\emph{Theory and Decision}, 80, 245--269.
+\href{https://doi.org/10.1007/s11238-015-9502-3}{doi:10.1007/s11238-015-9502-3}.
+
+\bibitem{bks} Brautbar, M., Kearns, M., and Syed, U. (2010).
+Private and third-party randomization in risk-sensitive equilibrium concepts.
+\emph{Proceedings of the Twenty-Fourth AAAI Conference on Artificial Intelligence}, 723--728.
+\href{https://doi.org/10.1609/aaai.v24i1.7634}{doi:10.1609/aaai.v24i1.7634}.
+
+\bibitem{crawford} Crawford, V. P. (1990).
+Equilibrium without independence.
+\emph{Journal of Economic Theory}, 50(1), 127--154.
+\href{https://doi.org/10.1016/0022-0531(90)90088-2}{doi:10.1016/0022-0531(90)90088-2}.
+
+\bibitem{dss} Dekel, E., Safra, Z., and Segal, U. (1991).
+Existence and dynamic consistency of Nash equilibrium with non-expected utility preferences.
+\emph{Journal of Economic Theory}, 55(2), 229--246.
+\href{https://doi.org/10.1016/0022-0531(91)90039-7}{doi:10.1016/0022-0531(91)90039-7}.
+
+\bibitem{dl} Dulleck, U., and L\"offler, A. (2021).
+$\mu$--$\sigma$ games.
+\emph{Games}, 12(1), 5.
+\href{https://doi.org/10.3390/g12010005}{doi:10.3390/g12010005}.
+
+\bibitem{fp} Fiat, A., and Papadimitriou, C. (2010).
+When the players are not expectation maximizers.
+In S. Kontogiannis, E. Koutsoupias, and P. G. Spirakis (eds.), \emph{Algorithmic Game Theory}, Lecture Notes in Computer Science 6386, 1--14. Springer.
+\href{https://doi.org/10.1007/978-3-642-16170-4_1}{doi:10.1007/978-3-642-16170-4\_1}.
+
+\bibitem{kakutani} Kakutani, S. (1941).
+A generalization of Brouwer's fixed point theorem.
+\emph{Duke Mathematical Journal}, 8(3), 457--459.
+\href{https://doi.org/10.1215/S0012-7094-41-00838-4}{doi:10.1215/S0012-7094-41-00838-4}.
+
+\bibitem{nlfp} Liang, H., Mohammadi, S., and Zhang, K. (2026).
+Fictitious play when agents are not expected-utility maximizers: A geometric analysis in 2-action games.
+\href{https://arxiv.org/abs/2611.17286}{arXiv:2611.17286}.
+
+\bibitem{mmrt} Maccheroni, F., Marinacci, M., Rustichini, A., and Taboga, M. (2009).
+Portfolio selection with monotone mean-variance preferences.
+\emph{Mathematical Finance}, 19, 487--521.
+\href{https://doi.org/10.1111/j.1467-9965.2009.00376.x}{doi:10.1111/j.1467-9965.2009.00376.x}.
+
+\bibitem{mm15} Mavronicolas, M., and Monien, B. (2015).
+Minimizing expectation plus variance.
+\emph{Theory of Computing Systems}, 57(3), 617--654.
+\href{https://doi.org/10.1007/s00224-014-9542-z}{doi:10.1007/s00224-014-9542-z}.
+
+\bibitem{mm16} Mavronicolas, M., and Monien, B. (2016).
+The complexity of equilibria for risk-modeling valuations.
+\emph{Theoretical Computer Science}, 634, 67--96.
+\href{https://doi.org/10.1016/j.tcs.2016.04.013}{doi:10.1016/j.tcs.2016.04.013}.
+
+\bibitem{nash} Nash, J. F. (1950).
+Equilibrium points in $n$-person games.
+\emph{Proceedings of the National Academy of Sciences}, 36(1), 48--49.
+\href{https://doi.org/10.1073/pnas.36.1.48}{doi:10.1073/pnas.36.1.48}.
+
+\bibitem{slumbers} Slumbers, O., Mguni, D. H., Blumberg, S. B., McAleer, S. M., Yang, Y., and Wang, J. (2023).
+A game-theoretic framework for managing risk in multi-agent systems.
+\emph{Proceedings of the 40th International Conference on Machine Learning}, PMLR 202, 32059--32087.
+\url{https://proceedings.mlr.press/v202/slumbers23a.html}.
+
+\bibitem{yn} Yekkehkhany, A., and Nagi, R. (2020).
+Risk-averse equilibrium for autonomous vehicles in stochastic congestion games.
+\href{https://arxiv.org/abs/2007.09771}{arXiv:2007.09771}. Published in revised form as ``Risk-averse equilibria for vehicle navigation in stochastic congestion games'', \emph{IEEE Transactions on Intelligent Transportation Systems}, 23(10) (2022), 18719--18735.
+\href{https://doi.org/10.1109/TITS.2022.3166880}{doi:10.1109/TITS.2022.3166880}.
+
+\bibitem{gini} Yitzhaki, S. (1982).
+Stochastic dominance, mean variance, and Gini's mean difference.
+\emph{American Economic Review}, 72(1), 178--185.
+
+\end{thebibliography}
+\end{document}

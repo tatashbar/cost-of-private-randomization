@@ -1,0 +1,24 @@
+Identities: pure-score difference z(1+lambda z), second derivative 2 lambda (q-t)^2, regret lambda^3/64 at the center: checked.
+  signs (-1,-1)  center, row     smallest Bernstein coefficient 1/8
+  signs (-1,-1)  center, column  smallest Bernstein coefficient 1/2
+  signs (-1,-1)  y large         smallest Bernstein coefficient 1/32
+  signs (-1,-1)  x large         smallest Bernstein coefficient 1/8
+  signs (-1,-1)  both large      smallest Bernstein coefficient 3/16
+  signs (-1,+1)  center, row     smallest Bernstein coefficient 1/2
+  signs (-1,+1)  center, column  smallest Bernstein coefficient 1/4
+  signs (-1,+1)  y large         smallest Bernstein coefficient 1/8
+  signs (-1,+1)  x large         smallest Bernstein coefficient 1/16
+  signs (-1,+1)  both large      smallest Bernstein coefficient 3/16
+  signs (+1,-1)  center, row     smallest Bernstein coefficient 5/16
+  signs (+1,-1)  center, column  smallest Bernstein coefficient 1/8
+  signs (+1,-1)  y large         smallest Bernstein coefficient 5/64
+  signs (+1,-1)  x large         smallest Bernstein coefficient 1/32
+  signs (+1,-1)  both large      smallest Bernstein coefficient 1/8
+  signs (+1,+1)  center, row     smallest Bernstein coefficient 1/4
+  signs (+1,+1)  center, column  smallest Bernstein coefficient 5/16
+  signs (+1,+1)  y large         smallest Bernstein coefficient 1/16
+  signs (+1,+1)  x large         smallest Bernstein coefficient 5/64
+  signs (+1,+1)  both large      smallest Bernstein coefficient 1/8
+PASS: 20 regions. Smallest Bernstein coefficient: 1/32.
+Central regions: excess gain divided by d = u/4; the center is the equality case above.
+Opening example (lambda = 1/2): moments 7/16, 41/128; variance 33/256; score 191/512; pure scores 3/8 and 3/8; gain 1/512.
